@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tras las Huellas del Arca del Pacto | cayaspo_digitales</title>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       PALETA CELESTIAL: BLANCO, AZUL CIELO Y DORADO (CAYASPO_DIGITALES)
+       ========================================================================== */
+    :root {
+      --bg-main: #F4F9FD;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EBF5FC;
+      --bg-nav: rgba(255, 255, 255, 0.95);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --accent-primary: #2B8CE6;
+      --accent-primary-hover: #1D75C9;
+      --accent-sky-soft: rgba(56, 152, 236, 0.14);
+      --accent-gold: #C9972B;
+      --accent-gold-soft: rgba(201, 151, 43, 0.14);
+      --border-soft: #D6E7F5;
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --success-bg: #E6F7F0;
+      --success-text: #166544;
+      --danger-bg: #FDECEE;
+      --danger-text: #9F243D;
+      --font-scale: 1;
+    }
+
+    body.dark-mode {
+      --bg-main: #0B1526;
+      --bg-card: #112038;
+      --bg-soft: #172A47;
+      --bg-nav: rgba(11, 21, 38, 0.95);
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --accent-primary: #56B4F9;
+      --accent-primary-hover: #3898EC;
+      --accent-sky-soft: rgba(86, 180, 249, 0.16);
+      --accent-gold: #E5B94C;
+      --accent-gold-soft: rgba(229, 185, 76, 0.16);
+      --border-soft: #233B5E;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --success-bg: #143A2E;
+      --success-text: #86EFAC;
+      --danger-bg: #3F1D28;
+      --danger-text: #FDA4AF;
+    }
+
+    /* ==========================================================================
+       BASE Y TIPOGRAFÍA
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.68;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.24;
+    }
+
+    /* ==========================================================================
+       BARRA SUPERIOR FIJA + PROGRESO DE LECTURA
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold));
+      transition: width 0.12s ease-out;
+    }
+
+    .top-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
+    }
+
+    .brand-logo .stars {
+      color: var(--accent-gold);
+      letter-spacing: 0.08em;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-dropdown {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .nav-dropdown:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .ctrl-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn-accent {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+    }
+
+    body.dark-mode .ctrl-btn-accent {
+      color: #0B1526;
+    }
+
+    .ctrl-btn-accent:hover {
+      background: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+    }
+
+    /* ==========================================================================
+       CONTENEDOR Y SECCIONES
+       ========================================================================== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+
+    section {
+      scroll-margin-top: 5.2rem;
+      margin-bottom: 3.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ==========================================================================
+       PORTADA EDITORIAL
+       ========================================================================== */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 7px solid var(--accent-gold);
+      border-radius: 24px;
+      padding: 2.1rem;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--accent-gold);
+      background: var(--bg-soft);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge-brand {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+    }
+
+    body.dark-mode .badge-brand {
+      color: #0B1526;
+    }
+
+    .badge-gold {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--accent-gold);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+    }
+
+    .badge-gold span {
+      color: var(--accent-gold);
+    }
+
+    .hero-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title .accent {
+      color: var(--accent-primary);
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 0.95rem;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.45rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    body.dark-mode .btn-primary {
+      color: #0B1526;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid var(--accent-gold);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Índice visual rápido */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .toc-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 1rem;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
+      transition: all 0.2s ease;
+    }
+
+    .toc-item:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-3px);
+    }
+
+    .toc-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .toc-item h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .toc-item p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       ENCABEZADOS DE CAPÍTULO Y BLOQUES EDITORIALES
+       ========================================================================== */
+    .chapter-head {
+      border-bottom: 2px solid var(--border-soft);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .chapter-kicker {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .chapter-title {
+      font-size: 1.85rem;
+      color: var(--accent-primary);
+    }
+
+    .chapter-intro {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 760px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .split-grid.reverse {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .figure-box {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .figure-box img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    .figure-caption {
+      padding: 0.7rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .feature-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .feature-box.gold {
+      border-left-color: var(--accent-gold);
+    }
+
+    .feature-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .feature-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .scripture-tag {
+      display: inline-block;
+      background: var(--accent-gold-soft);
+      color: var(--text-main);
+      border: 1px solid var(--accent-gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      margin-top: 0.45rem;
+    }
+
+    .three-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    /* ==========================================================================
+       INTERACTIVO 1: EXPLORADOR DEL RECORRIDO BÍBLICO DEL ARCA (8 ESTACIONES)
+       ========================================================================== */
+    .route-explorer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+      margin-top: 1.5rem;
+    }
+
+    .route-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.35rem;
+    }
+
+    .route-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 0.5rem 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .route-btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .route-btn.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+    }
+
+    body.dark-mode .route-btn.active {
+      color: #0B1526;
+    }
+
+    .route-display {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--accent-gold);
+      border-radius: 18px;
+      padding: 1.4rem;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .route-status-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .route-meter {
+      width: 100%;
+      height: 10px;
+      background: var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.55rem 0;
+    }
+
+    .route-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold));
+      transition: width 0.35s ease;
+    }
+
+    /* Lista completa de las 8 estaciones */
+    .timeline-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .timeline-item h4 {
+      font-size: 1.08rem;
+      color: var(--accent-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-item p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       INTERACTIVO 2: COMPARADOR TRONO VS. PRESENCIA (SAÚL VS. DAVID)
+       ========================================================================== */
+    .comparator-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.75rem;
+    }
+
+    .comp-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .comp-tab {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .comp-tab.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+    }
+
+    body.dark-mode .comp-tab.active {
+      color: #0B1526;
+    }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .comp-col {
+      background: var(--bg-soft);
+      border-radius: 16px;
+      padding: 1.25rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .comp-col.saul {
+      border-top: 4px solid #64748B;
+    }
+
+    .comp-col.david {
+      border-top: 4px solid var(--accent-gold);
+    }
+
+    .comp-col h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    /* ==========================================================================
+       INTERACTIVO 3: ACORDEONES DE LAS 5 TEORÍAS + VOTO DEL LECTOR
+       ========================================================================== */
+    .theory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .theory-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s;
+    }
+
+    .theory-card.selected-theory {
+      border: 2px solid var(--accent-gold);
+    }
+
+    .theory-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .theory-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theory-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    body.dark-mode .theory-num {
+      color: #0B1526;
+    }
+
+    .theory-header h4 {
+      font-size: 1.12rem;
+    }
+
+    .theory-chevron {
+      font-weight: 800;
+      color: var(--accent-gold);
+      transition: transform 0.25s ease;
+    }
+
+    .theory-card.open .theory-chevron {
+      transform: rotate(180deg);
+    }
+
+    .theory-body {
+      display: none;
+      padding: 0 1.35rem 1.35rem;
+      border-top: 1px dashed var(--border-soft);
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .theory-card.open .theory-body {
+      display: block;
+      padding-top: 1rem;
+    }
+
+    .vote-btn {
+      margin-top: 0.85rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-gold);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vote-btn.voted {
+      background: var(--accent-gold);
+      color: #0B1526;
+    }
+
+    /* ==========================================================================
+       INTERACTIVO 4: MINI-QUIZ DE AUTOEVALUACIÓN BÍBLICA
+       ========================================================================== */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--accent-primary);
+      border-radius: 22px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      margin-top: 2rem;
+    }
+
+    .quiz-q {
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .quiz-q:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-q p {
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      font-size: 0.96rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .quiz-opt {
+      font-family: inherit;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-text);
+    }
+
+    .quiz-feedback {
+      font-size: 0.83rem;
+      margin-top: 0.45rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* ==========================================================================
+       INTERACTIVO 5: CUADERNO DE REFLEXIÓN PERSONAL
+       ========================================================================== */
+    .journal-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--accent-gold);
+      border-radius: 18px;
+      padding: 1.35rem;
+      margin-top: 1.35rem;
+    }
+
+    .journal-textarea {
+      width: 100%;
+      min-height: 105px;
+      margin-top: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    .journal-textarea:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .journal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA
+       ========================================================================== */
+    .footer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--accent-gold);
+      border-radius: 22px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-card,
+      .split-grid,
+      .split-grid.reverse,
+      .route-display,
+      .comp-grid {
+        grid-template-columns: 1fr;
+      }
+      .toc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .three-cols,
+      .timeline-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .toc-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 1.75rem;
+      }
+    }
+
+    /* ==========================================================================
+       ESTILOS DE IMPRESIÓN / PDF
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .top-bar,
+      .route-tabs,
+      .comp-tabs,
+      .vote-btn,
+      .quiz-card button,
+      .hero-buttons {
+        display: none !important;
+      }
+      .theory-body {
+        display: block !important;
+      }
+      .card,
+      .hero-card,
+      .timeline-item,
+      .theory-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <header class="top-bar">
+    <div class="progress-track">
+      <div class="progress-fill" id="readingProgress"></div>
+    </div>
+    <div class="top-bar-inner">
+      <div class="brand-logo">
+        <span>CAYASPO_DIGITALES</span>
+        <span class="stars">★★★★★</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <select id="quickNav" class="nav-dropdown" aria-label="Navegación rápida por secciones">
+          <option value="#portada">Portada e Índice</option>
+          <option value="#seccion-1">1. ¿Qué Era el Arca y Qué Representaba?</option>
+          <option value="#seccion-2">2. Cómo se Hizo y Capacitación de Bezalel</option>
+          <option value="#seccion-3">3. El Recorrido del Arca en la Biblia</option>
+          <option value="#seccion-4">4. Contraste: Saúl vs. David</option>
+          <option value="#seccion-5">5. ¿Dónde Está Hoy? Teorías y Conclusión</option>
+          <option value="#quiz-section">Autoevaluación Bíblica</option>
+        </select>
+
+        <button type="button" class="ctrl-btn" id="fontDecrease" title="Reducir tamaño de letra">A−</button>
+        <button type="button" class="ctrl-btn" id="fontIncrease" title="Aumentar tamaño de letra">A+</button>
+        <button type="button" class="ctrl-btn" id="themeBtn" title="Alternar Modo Claro / Oscuro">◐ Oscuro</button>
+        <button type="button" class="ctrl-btn ctrl-btn-accent" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         PORTADA EDITORIAL
+         ====================================================================== -->
+    <section id="portada">
+      <div class="hero-card">
+        <div class="hero-media">
+          <img
+            src="portada-arca.jpg"
+            alt="El Arca del Pacto - Tras las Huellas del Arca del Pacto"
+            onerror="this.onerror=null; this.src=buildFallbackSVG('Tras las Huellas del Arca del Pacto', 'portada-arca.jpg');"
+          />
+        </div>
+
+        <div>
+          <div class="badges-row">
+            <span class="badge-brand">CAYASPO_DIGITALES • @CAYASPO_DIGITALES</span>
+            <span class="badge-gold"><span>★★★★★</span> ESTUDIO BÍBLICO &amp; LIDERAZGO</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="accent">Tras las Huellas del Arca del Pacto:</span> Movimientos, Silencios del Trono y el Regreso de la Gloria
+          </h1>
+
+          <p class="hero-subtitle">
+            ¿Dónde estuvo ubicada en cada etapa? ¿Por qué Saúl la ignoró mientras perseguía a David? ¿Dónde está realmente hoy?
+          </p>
+
+          <p class="hero-desc">
+            Un recorrido bíblico, histórico y reflexivo sobre el cofre que representaba la <strong>presencia santa del Señor</strong>, la capacitación sobrenatural de quien la construyó, la gran fiesta de David al regresarla y las 5 teorías sobre su paradero actual.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#seccion-1" class="btn-primary">Comenzar Lectura →</a>
+            <a href="#seccion-3" class="btn-outline">Explorar Mapa del Arca</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Índice visual de 5 capítulos -->
+      <div class="toc-grid">
+        <a href="#seccion-1" class="toc-item">
+          <div class="toc-num">Capítulo 01</div>
+          <h3>¿Qué Representaba?</h3>
+          <p>La presencia santa del Señor vs. la idea de amuleto mágico.</p>
+        </a>
+        <a href="#seccion-2" class="toc-item">
+          <div class="toc-num">Capítulo 02</div>
+          <h3>Diseño y Bezalel</h3>
+          <p>Materiales sagrados y cómo Dios capacitó a su constructor.</p>
+        </a>
+        <a href="#seccion-3" class="toc-item">
+          <div class="toc-num">Capítulo 03</div>
+          <h3>Mapa del Recorrido</h3>
+          <p>Las 8 ubicaciones bíblicas y qué ocurrió en cada lugar.</p>
+        </a>
+        <a href="#seccion-4" class="toc-item">
+          <div class="toc-num">Capítulo 04</div>
+          <h3>Saúl vs. David</h3>
+          <p>La lanza de la envidia frente a la danza y fiesta del regreso.</p>
+        </a>
+        <a href="#seccion-5" class="toc-item">
+          <div class="toc-num">Capítulo 05</div>
+          <h3>¿Dónde Está Hoy?</h3>
+          <p>Las 5 teorías principales, análisis y reflexión personal.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 1: ¿QUÉ ERA EL ARCA DEL PACTO Y QUÉ REPRESENTABA?
+         ====================================================================== -->
+    <section id="seccion-1">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-kicker">Capítulo 01 • Esencia y Significado</span>
+          <h2 class="chapter-title">1. ¿Qué Era el Arca del Pacto y Qué Representaba?</h2>
+        </div>
+        <p class="chapter-intro">
+          El Arca del Pacto (o Arca del Testimonio) era un cofre sagrado construido según las instrucciones de Dios a Moisés en el monte Sinaí. Pero su verdadero peso no estaba en la madera ni en el oro, sino en lo que significaba en aquel tiempo.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="split-grid">
+          <div class="pill-list">
+            <div class="feature-box">
+              <h3>La presencia santa del Señor</h3>
+              <p>
+                En la antigüedad, cuando los pueblos paganos ponían estatuas de dioses en sus templos, Dios le dio a Israel un lugar específico donde se manifestaba su <strong>presencia santa y gloriosa</strong> entre su pueblo, particularmente sobre el <strong>propiciatorio</strong> (la tapa de oro puro custodiada por dos querubines), donde se hablaba con Moisés y donde el sumo sacerdote hacía expiación una vez al año en el Día del Perdón.
+              </p>
+              <span class="scripture-tag">Éxodo 25:21-22 • Levítico 16:2</span>
+            </div>
+
+            <div class="feature-box gold">
+              <h3>El pacto y la memoria de Dios</h3>
+              <p>
+                Adentro se guardaban las tablas de los Diez Mandamientos (el testimonio del pacto), junto con objetos memoriales clave (como una vasija con maná y la vara de Aarón que reverdeció, según las tradiciones bíblicas). Recordaba que Dios había liberado a su pueblo y exigía fidelidad.
+              </p>
+              <span class="scripture-tag">Deuteronomio 10:1-5 • Hebreos 9:4</span>
+            </div>
+
+            <div class="feature-box">
+              <h3>Su importancia vital: ¿Amuleto mágico o señal de obediencia?</h3>
+              <p>
+                Para Israel, el Arca <strong>no era un amuleto mágico automático ni un trofeo de guerra</strong>; era la señal visible de que Dios caminaba con ellos. Cuando el pueblo honraba a Dios y obedecía, su presencia era bendición y guía; cuando trataba lo sagrado a la ligera o confiaba en el objeto sin obediencia, llegaban las consecuencias.
+              </p>
+              <span class="scripture-tag">Números 10:35 • 1 Samuel 4:3-11</span>
+            </div>
+          </div>
+
+          <figure class="figure-box">
+            <img
+              src="arca-pacto.jpg"
+              alt="Imagen del Arca del Pacto con los querubines sobre el propiciatorio"
+              onerror="this.onerror=null; this.src=buildFallbackSVG('El Arca del Pacto', 'arca-pacto.jpg');"
+            />
+            <figcaption>
+              <span>*El Arca del Pacto: símbolo de la presencia santa del Señor*</span>
+              <span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 2: ¿CÓMO SE HIZO Y CÓMO CAPACITÓ DIOS A SU CONSTRUCTOR?
+         ====================================================================== -->
+    <section id="seccion-2">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-kicker">Capítulo 02 • Diseño Celestial y Excelencia</span>
+          <h2 class="chapter-title">2. ¿Cómo se Hizo y Cómo Capacitó Dios al Hombre que la Construyó?</h2>
+        </div>
+        <p class="chapter-intro">
+          La construcción del Arca no quedó en manos de cualquiera ni a la improvisación humana: Dios entregó las medidas exactas y llenó de su Espíritu al artesano elegido.
+        </p>
+      </div>
+
+      <div class="three-cols">
+        <article class="card">
+          <span class="chapter-kicker">01 • Arquitectura Sagrada</span>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.6rem;">Materiales y diseño</h3>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            Se elaboró con <strong>madera de acacia</strong> (resistente e incorruptible en el desierto, de 2.5 codos de largo por 1.5 de ancho y 1.5 de alto), recubierta por dentro y por fuera con <strong>oro puro</strong>, con moldura dorada alrededor, cuatro anillas de oro en las esquinas, varas de madera de acacia cubiertas de oro para transportarla sin tocarla directamente, y el propiciatorio con dos querubines de oro labrado a martillo mirando hacia el propiciatorio.
+          </p>
+          <span class="scripture-tag">Éxodo 25:10-22 • Éxodo 37:1-9</span>
+        </article>
+
+        <article class="card">
+          <span class="chapter-kicker">02 • Unción para Crear</span>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.6rem;">La capacitación divina de Bezalel</h3>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            Dios llamó por nombre a <strong>Bezalel</strong> hijo de Uri, de la tribu de Judá (junto con <strong>Aholiab</strong> hijo de Ahisamac, de la tribu de Dan, como compañero y maestro), y declaró haberlo <strong>llenado del Espíritu de Dios, en sabiduría, en inteligencia, en conocimiento y en todo arte</strong> para proyectar diseños, trabajar el oro y labrar la madera con precisión.
+          </p>
+          <span class="scripture-tag">Éxodo 31:1-6 • Éxodo 35:30-35</span>
+        </article>
+
+        <article class="card">
+          <span class="chapter-kicker">03 • Principio Espiritual</span>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.6rem;">Por qué importa esa capacitación</h3>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            Dios no solo da el mandato; también <strong>capacita y equipa</strong> con habilidad técnica, detalle, entendimiento y capacidad para enseñar a otros a quien llama a hacer una obra. Hacer algo sagrado requería excelencia, obediencia estricta al diseño celestial y un corazón dispuesto.
+          </p>
+          <span class="scripture-tag">Éxodo 36:1-2 • Éxodo 39:42-43</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 3: EL RECORRIDO DEL ARCA EN LA BIBLIA
+         ====================================================================== -->
+    <section id="seccion-3">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-kicker">Capítulo 03 • Geografía de la Gloria</span>
+          <h2 class="chapter-title">3. El Recorrido del Arca en la Biblia: Ubicación y Qué Ocurrió en Cada Lugar</h2>
+        </div>
+        <p class="chapter-intro">
+          Seguir el mapa del Arca es ver cómo se movía la presencia santa del Señor y qué ocurría alrededor de ella según la actitud del pueblo y de sus líderes.
+        </p>
+      </div>
+
+      <!-- Imagen del Mapa del Recorrido -->
+      <figure class="figure-box" style="margin-bottom: 1.75rem;">
+        <img
+          src="mapa-recorrido-arca.jpg"
+          alt="Mapa bíblico del recorrido del Arca del Pacto desde el Sinaí hasta Jerusalén"
+          onerror="this.onerror=null; this.src=buildFallbackSVG('Mapa del Recorrido del Arca del Pacto', 'mapa-recorrido-arca.jpg');"
+        />
+        <figcaption>
+          <span>*Ruta bíblica: Sinaí → Jordán y Jericó → Silo → Filisteos → Bet-semes / Quiriat-jearim → Obed-edom → Jerusalén*</span>
+          <span></span>
+        </figcaption>
+      </figure>
+
+      <!-- INTERACTIVO 1: EXPLORADOR POR ESTACIÓN -->
+      <div class="route-explorer">
+        <span class="chapter-kicker">Herramienta Interactiva • Haz clic en cada parada</span>
+        <h3 style="font-size: 1.35rem; color: var(--accent-primary);">Explorador de las 8 Estaciones Históricas del Arca</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          Selecciona cada ubicación para ver la cita bíblica exacta, lo que sucedió allí y el nivel de reverencia o descuido espiritual del momento.
+        </p>
+
+        <div class="route-tabs" id="routeTabs">
+          <button type="button" class="route-btn active" data-step="0">1. Monte Sinaí</button>
+          <button type="button" class="route-btn" data-step="1">2. Jordán y Jericó</button>
+          <button type="button" class="route-btn" data-step="2">3. Silo (Jueces)</button>
+          <button type="button" class="route-btn" data-step="3">4. Tierra Filistea</button>
+          <button type="button" class="route-btn" data-step="4">5. Bet-semes / Quiriat-jearim</button>
+          <button type="button" class="route-btn" data-step="5">6. Reinado de Saúl</button>
+          <button type="button" class="route-btn" data-step="6">7. Obed-edom y Jerusalén</button>
+          <button type="button" class="route-btn" data-step="7">8. Templo de Salomón</button>
+        </div>
+
+        <div class="route-display" id="routeDisplay">
+          <div>
+            <span class="scripture-tag" id="routeVerse">Éxodo 40:20-21 • Números 10:33-36</span>
+            <h4 id="routeTitle" style="font-size: 1.35rem; margin: 0.5rem 0;">1. El Sinaí y el Tabernáculo en el desierto</h4>
+            <p id="routeDesc" style="font-size: 0.93rem; color: var(--text-muted);">
+              Diseñada y colocada en el Lugar Santísimo del tabernáculo portátil. Guiaba las marchas del pueblo durante tres días de camino buscando lugar de descanso y marcaba el centro espiritual del campamento.
+            </p>
+          </div>
+          <div class="route-status-card">
+            <div style="font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--accent-gold);">Prioridad y Reverencia</div>
+            <div id="routeStatusLabel" style="font-weight: 800; font-size: 1.05rem; margin-top: 0.25rem; color: var(--accent-primary);">100% Centro del Campamento</div>
+            <div class="route-meter">
+              <div class="route-meter-fill" id="routeMeterFill" style="width: 100%;"></div>
+            </div>
+            <div id="routeClimate" style="font-size: 0.78rem; color: var(--text-muted);">Obediencia y dirección divina</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detalle completo de todas las etapas con citas bíblicas -->
+      <div class="timeline-list">
+        <article class="timeline-item">
+          <h4>1. El Sinaí y el Tabernáculo en el desierto</h4>
+          <p>
+            Diseñada y colocada en el Lugar Santísimo del tabernáculo portátil tras ungir el santuario. Guiaba las marchas del pueblo en el desierto y marcaba el centro espiritual de las doce tribus.
+          </p>
+          <span class="scripture-tag">Éxodo 40:20-21 • Números 10:33-36</span>
+        </article>
+
+        <article class="timeline-item">
+          <h4>2. El cruce del Jordán y Jericó</h4>
+          <p>
+            Al entrar a la tierra prometida, cuando los pies de los sacerdotes que llevaban el Arca tocaron el agua, el río Jordán se detuvo en un montón; luego rodeó Jericó siete días antes de que cayeran los muros. Mostraba que la victoria pertenecía a Dios.
+          </p>
+          <span class="scripture-tag">Josué 3:14-17 • Josué 6:6-20</span>
+        </article>
+
+        <article class="timeline-item">
+          <h4>3. Silo (etapa de los jueces)</h4>
+          <p>
+            Durante largo tiempo estuvo en el tabernáculo de Silo. Sin embargo, el ambiente espiritual se corrompió bajo los hijos de Elí (Ofni y Finees), y el pueblo empezó a tratar el Arca como un talismán mágico para ganar batallas sin arrepentimiento real.
+          </p>
+          <span class="scripture-tag">Josué 18:1 • 1 Samuel 2:12-17 • 1 Samuel 4:3-4</span>
+        </article>
+
+        <article class="timeline-item">
+          <h4>4. En manos de los filisteos (Asdod, Gat y Ecrón)</h4>
+          <p>
+            Tras una derrota, Israel llevó el Arca al campo de batalla y fue capturada. En territorio enemigo no necesitó ejército: frente al ídolo <strong>Dagón</strong> en Asdod, la estatua cayó postrada dos veces y quedó destrozada, y plagas golpearon las ciudades filisteas hasta que la devolvieron asustados.
+          </p>
+          <span class="scripture-tag">1 Samuel 4:10-11 • 1 Samuel 5:1-12 • 1 Samuel 6:1-12</span>
+        </article>
+
+        <article class="timeline-item">
+          <h4>5. Bet-semes y Quiriat-jearim (la casa de Abinadab)</h4>
+          <p>
+            Al regresar a Israel hubo gozo en Bet-semes, pero también juicio por mirar dentro del Arca con ligereza. Luego fue llevada a <strong>Quiriat-jearim</strong>, a la casa de Abinadab en el collado, donde permaneció apartada durante décadas mientras pasaba el tiempo.
+          </p>
+          <span class="scripture-tag">1 Samuel 6:19-21 • 1 Samuel 7:1-2</span>
+        </article>
+
+        <article class="timeline-item">
+          <h4>6. El reinado de Saúl</h4>
+          <p>
+            Mientras Saúl reinaba, el Arca no estaba instalada en un centro nacional de adoración viva ni Saúl la convirtió en prioridad de su gobierno (solo la mandó traer brevemente en medio de una crisis militar antes de interrumpir al sacerdote). Su reinado estuvo marcado por la prisa y la obsesión contra David.
+          </p>
+          <span class="scripture-tag">1 Samuel 14:18-19 • 1 Crónicas 13:3</span>
+        </article>
+
+        <article class="timeline-item">
+          <h4>7. La casa de Obed-edom y finalmente Jerusalén</h4>
+          <p>
+            David intentó trasladarla primero en un carro nuevo sin seguir el orden levítico, ocurrió la tragedia de Uza y el Arca quedó tres meses en casa de Obed-edom, donde Dios bendijo toda su familia; después, con reverencia, sacrificios y gran fiesta, David la llevó a Jerusalén bajo una tienda preparada para ella.
+          </p>
+          <span class="scripture-tag">2 Samuel 6:1-17 • 1 Crónicas 13:9-14</span>
+        </article>
+
+        <article class="timeline-item">
+          <h4>8. El Templo de Salomón (y el ocaso / exilio)</h4>
+          <p>
+            Salomón trasladó el Arca al Lugar Santísimo del templo terminado, donde la nube de gloria de Dios llenó la casa. Tras siglos de infidelidad, divisiones del reino, saqueos y la caída de Jerusalén ante Babilonia, el Arca desaparece de los registros históricos posteriores.
+          </p>
+          <span class="scripture-tag">1 Reyes 8:1-11 • 2 Crónicas 5:2-14 • 2 Reyes 25:8-17</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 4: EL GRAN CONTRASTE — SAÚL VS. DAVID FRENTE AL ARCA
+         ====================================================================== -->
+    <section id="seccion-4">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-kicker">Capítulo 04 • Dos Reyes, Dos Corazones</span>
+          <h2 class="chapter-title">4. El Gran Contraste — Saúl vs. David Frente al Arca</h2>
+        </div>
+        <p class="chapter-intro">
+          La ubicación del Arca revela el estado interior de cada gobernante: mientras uno gastó su vida persiguiendo a un hombre, el otro danzó con todas sus fuerzas celebrando el regreso de la presencia de Dios.
+        </p>
+      </div>
+
+      <!-- INTERACTIVO 2: COMPARADOR TRONO VS PRESENCIA -->
+      <div class="comparator-box">
+        <span class="chapter-kicker">Comparador Interactivo • Elige una dimensión</span>
+        <h3 style="font-size: 1.35rem; color: var(--accent-primary);">Trono Humano vs. Presencia Divina</h3>
+        <div class="comp-tabs" id="compTabs">
+          <button type="button" class="comp-tab active" data-comp="0">Actitud ante el Arca</button>
+          <button type="button" class="comp-tab" data-comp="1">Enfoque del Corazón</button>
+          <button type="button" class="comp-tab" data-comp="2">Reacción ante la Gloria</button>
+          <button type="button" class="comp-tab" data-comp="3">Consecuencia en el Reino</button>
+        </div>
+
+        <div class="comp-grid">
+          <div class="comp-col saul">
+            <span class="chapter-kicker" style="color: #64748B;">El Reinado de Saúl</span>
+            <h4 id="compSaulTitle">Indiferencia y Abandono</h4>
+            <p id="compSaulText" style="font-size: 0.91rem; color: var(--text-muted);">
+              Dejó el Arca relegada en Quiriat-jearim durante décadas. Como reconoció Israel después: "en los días de Saúl no habíamos consultado a ella" (1 Crónicas 13:3).
+            </p>
+          </div>
+          <div class="comp-col david">
+            <span class="chapter-kicker">El Reinado de David</span>
+            <h4 id="compDavidTitle">Prioridad Absoluta</h4>
+            <p id="compDavidText" style="font-size: 0.91rem; color: var(--text-muted);">
+              Apenas consolidó el reino, su primer deseo fue traer el Arca a Jerusalén para que la presencia santa de Dios volviera al centro de la nación (2 Samuel 6:2).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.1 SAÚL: OBSESIONADO CON DAVID -->
+      <div class="card" style="margin-bottom: 1.75rem;">
+        <div class="split-grid">
+          <div>
+            <span class="chapter-kicker">4.1 El Silencio del Trono</span>
+            <h3 style="font-size: 1.5rem; color: var(--accent-primary); margin-bottom: 0.85rem;">
+              Saúl: Obsesionado con David, Desconectado del Arca
+            </h3>
+
+            <div class="pill-list">
+              <div class="feature-box">
+                <h3>¿Dónde estaba el Arca durante el reinado de Saúl?</h3>
+                <p>
+                  Durante prácticamente todo el gobierno de Saúl, el Arca permaneció relegada en <strong>Quiriat-jearim (casa de Abinadab)</strong>, lejos del centro de gobierno y sin que el rey impulsara un avivamiento ni buscara restaurar el culto alrededor de la presencia de Dios.
+                </p>
+                <span class="scripture-tag">1 Crónicas 13:3 — "En los días de Saúl no habíamos consultado a ella"</span>
+              </div>
+
+              <div class="feature-box gold">
+                <h3>¿Por qué Saúl no se ocupó del Arca?</h3>
+                <p>
+                  Porque tras ser desechado por su desobediencia, Saúl gobernó desde el <strong>ego, el miedo y los celos</strong>. Estaba demasiado ocupado vigilando a David, lanzándole lanzas contra la pared, persiguiéndolo por cuevas y protegiendo su corona humana como para interesarse por la presencia santa de Dios.
+                </p>
+                <span class="scripture-tag">1 Samuel 18:10-11 • 1 Samuel 19:9-10</span>
+              </div>
+
+              <div class="feature-box">
+                <h3>Las consecuencias de mirar más al rival que a Dios</h3>
+                <p style="margin-bottom: 0.4rem;">• <strong>Ceguera espiritual y paranoia:</strong> Quien vive envidiando o persiguiendo a otros pierde el discernimiento y toma decisiones desesperadas.</p>
+                <p style="margin-bottom: 0.4rem;">• <strong>Aislamiento de Dios:</strong> En sus momentos más oscuros, Saúl buscó respuestas desesperadamente, pero ya había cerrado su corazón a la guía del Señor.</p>
+                <p>• <strong>Un reinado estéril:</strong> Tuvo el trono, el ejército y el título, pero gobernó sin la gloria ni el respaldo de la presencia de Dios.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="figure-box">
+            <img
+              src="saul-lanza-david.jpg"
+              alt="El rey Saúl lanzándole una lanza a David por celos"
+              onerror="this.onerror=null; this.src=buildFallbackSVG('Saúl Lanza su Lanza contra David', 'saul-lanza-david.jpg');"
+            />
+            <figcaption>
+              <span>Saúl consumido por los celos hacia David mientras el Arca seguía olvidada</span>
+              <span>1 Samuel 18:11</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 4.2 DAVID: REVERENCIA, GOZO Y FIESTA NACIONAL -->
+      <div class="card">
+        <div class="split-grid reverse">
+          <figure class="figure-box">
+            <img
+              src="david-danzando-arca.jpg"
+              alt="David danzando con todas sus fuerzas y el pueblo de Israel celebrando el regreso del Arca"
+              onerror="this.onerror=null; this.src=buildFallbackSVG('David Danzando y el Pueblo de Fiesta', 'david-danzando-arca.jpg');"
+            />
+            <figcaption>
+              <span>Fiesta nacional en Israel: David danzando delante del Arca del Pacto</span>
+              <span>2 Samuel 6:14-15</span>
+            </figcaption>
+          </figure>
+
+          <div>
+            <span class="chapter-kicker">4.2 El Regreso de la Gloria</span>
+            <h3 style="font-size: 1.5rem; color: var(--accent-primary); margin-bottom: 0.85rem;">
+              David: Reverencia, Gozo y Fiesta Nacional en el Regreso del Arca
+            </h3>
+
+            <div class="pill-list">
+              <div class="feature-box gold">
+                <h3>La lección de la reverencia (el primer intento)</h3>
+                <p>
+                  Al principio, David la transportó en un carro nuevo (imitando costumbres filisteas en lugar de usar las varas sobre los hombros de los levitas). Cuando los bueyes tropezaron y Uza extendió la mano para sostenerla, murió al instante. David comprendió que <strong>la presencia de Dios no se maneja con improvisación, sino con santidad y obediencia</strong>.
+                </p>
+                <span class="scripture-tag">2 Samuel 6:3-7 • 1 Crónicas 15:2</span>
+              </div>
+
+              <div class="feature-box">
+                <h3>El traslado con gozo y la gran fiesta en Israel</h3>
+                <p>
+                  Tres meses después (tras ver cómo Dios bendijo la casa de Obed-edom), David organizó el traslado conforme al orden bíblico, con los levitas cargando el Arca sobre sus hombros y ofreciendo sacrificios cada seis pasos.
+                </p>
+                <span class="scripture-tag">2 Samuel 6:11-13</span>
+              </div>
+
+              <div class="feature-box gold">
+                <h3>La danza de David y la alegría del pueblo</h3>
+                <p>
+                  El regreso del Arca desató <strong>una fiesta inolvidable en todo Israel</strong>, con gritos de júbilo, sonido de trompetas, bocinas, címbalos, salterios y arpas. Vestido con un efod de lino, <strong>David danzaba con todas sus fuerzas delante de Jehová</strong>, sin importarle que su esposa Mical lo criticara desde una ventana por quitarse sus vestiduras reales. Para David, celebrar el regreso de la presencia de Dios valía más que cualquier protocolo o apariencia.
+                </p>
+                <span class="scripture-tag">2 Samuel 6:14-16 • 1 Crónicas 15:28-29</span>
+              </div>
+
+              <div class="feature-box">
+                <h3>Frutos de priorizar la presencia</h3>
+                <p>
+                  Jerusalén se convirtió en el centro de adoración, alabanza y comunión de Israel, y Dios estableció un pacto eterno con la casa de David. (Aunque la vida posterior de David también recuerda que tener el Arca cerca exige caminar siempre en humildad y arrepentimiento).
+                </p>
+                <span class="scripture-tag">2 Samuel 7:11-16</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 5: ¿DÓNDE ESTÁ UBICADA EL ARCA REALMENTE HOY?
+         ====================================================================== -->
+    <section id="seccion-5">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-kicker">Capítulo 05 • El Misterio Histórico y Espiritual</span>
+          <h2 class="chapter-title">5. ¿Dónde Está Ubicada el Arca del Pacto Realmente Hoy?</h2>
+        </div>
+        <p class="chapter-intro">
+          Tras ser colocada por Salomón en el Lugar Santísimo del Templo de Jerusalén —donde la gloria de Dios llenó la casa en forma de nube—, el Arca desaparece de los registros tras las invasiones y la destrucción de Jerusalén por Babilonia. Explora las 5 teorías principales y marca cuál te resulta más convincente.
+        </p>
+      </div>
+
+      <!-- INTERACTIVO 3: ACORDEONES DE TEORÍAS + VOTO PERSISTENTE -->
+      <div class="theory-list" id="theoryList">
+        <!-- Teoría 1 -->
+        <div class="theory-card open" data-theory="1">
+          <button type="button" class="theory-header">
+            <span class="theory-title-wrap">
+              <span class="theory-num">1</span>
+              <h4>Arrebatada al cielo por Dios (Teoría Celestial / Apocalipsis 11:19)</h4>
+            </span>
+            <span class="theory-chevron">▼</span>
+          </button>
+          <div class="theory-body">
+            <p>
+              Así como Dios llevó al cielo a Enoc (Génesis 5:24) y al profeta Elías (2 Reyes 2:11) sin dejar rastro en la tierra, muchos estudiosos y creyentes sostienen que Dios mismo preservó el Arca llevándola a su presencia celestial antes de la profanación del templo. Esta postura se apoya en <strong>Apocalipsis 11:19</strong>, que declara literalmente: <em>"Y el templo de Dios fue abierto en el cielo, y el arca de su pacto se veía en el templo"</em>.
+            </p>
+            <button type="button" class="vote-btn" data-vote="1">★ Marcar como mi teoría principal</button>
+          </div>
+        </div>
+
+        <!-- Teoría 2 -->
+        <div class="theory-card" data-theory="2">
+          <button type="button" class="theory-header">
+            <span class="theory-title-wrap">
+              <span class="theory-num">2</span>
+              <h4>Custodiada en Aksum, Etiopía</h4>
+            </span>
+            <span class="theory-chevron">▼</span>
+          </button>
+          <div class="theory-body">
+            <p>
+              La tradición etíope afirma que el Arca fue llevada a Etiopía (vinculada a Menelik I, hijo de Salomón y la reina de Saba) y que permanece resguardada bajo vigilancia perpetua en la iglesia de Santa María de Sion en Axum, donde solo un monje guardián designado de por vida puede verla.
+            </p>
+            <button type="button" class="vote-btn" data-vote="2">★ Marcar como mi teoría principal</button>
+          </div>
+        </div>
+
+        <!-- Teoría 3 -->
+        <div class="theory-card" data-theory="3">
+          <button type="button" class="theory-header">
+            <span class="theory-title-wrap">
+              <span class="theory-num">3</span>
+              <h4>Escondida en túneles subterráneos bajo Jerusalén</h4>
+            </span>
+            <span class="theory-chevron">▼</span>
+          </button>
+          <div class="theory-body">
+            <p>
+              Otra hipótesis plantea que los sacerdotes o el rey Josías ocultaron el Arca en cámaras secretas bajo el Monte del Templo o en cuevas del desierto de Judea (como sugiere la tradición recogida en 2 Macabeos 2:4-8 respecto al profeta Jeremías) antes del saqueo babilónico.
+            </p>
+            <button type="button" class="vote-btn" data-vote="3">★ Marcar como mi teoría principal</button>
+          </div>
+        </div>
+
+        <!-- Teoría 4 -->
+        <div class="theory-card" data-theory="4">
+          <button type="button" class="theory-header">
+            <span class="theory-title-wrap">
+              <span class="theory-num">4</span>
+              <h4>Destruida o fundida durante la invasión de Babilonia (586 a. C.)</h4>
+            </span>
+            <span class="theory-chevron">▼</span>
+          </button>
+          <div class="theory-body">
+            <p>
+              Desde un punto de vista estrictamente histórico-arqueológico, algunos investigadores consideran que pudo haber sido destruida o desmantelada por su oro cuando Nabucodonosor incendió el templo y deportó al pueblo a Babilonia (2 Reyes 25:8-17), razón por la cual no figura entre los utensilios devueltos por Ciro en Esdras 1.
+            </p>
+            <button type="button" class="vote-btn" data-vote="4">★ Marcar como mi teoría principal</button>
+          </div>
+        </div>
+
+        <!-- Teoría 5 -->
+        <div class="theory-card" data-theory="5">
+          <button type="button" class="theory-header">
+            <span class="theory-title-wrap">
+              <span class="theory-num">5</span>
+              <h4>Cumplimiento espiritual en Cristo (Nuevo Pacto)</h4>
+            </span>
+            <span class="theory-chevron">▼</span>
+          </button>
+          <div class="theory-body">
+            <p>
+              Para la teología cristiana, el Arca física cumplió su propósito como sombra de lo venidero (Jeremías 3:16; Hebreos 9:11-12): hoy la presencia santa de Dios ya no habita en un cofre de madera y oro ni en un edificio terrenal, sino directamente en el corazón de cada creyente mediante el Espíritu Santo (1 Corintios 3:16).
+            </p>
+            <button type="button" class="vote-btn" data-vote="5">★ Marcar como mi teoría principal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANÁLISIS, CONCLUSIÓN FINAL Y CUADERNO DE REFLEXIÓN -->
+      <div class="card" style="margin-top: 2rem; border-top: 5px solid var(--accent-gold);">
+        <div class="split-grid">
+          <div class="feature-box">
+            <span class="chapter-kicker">Síntesis Profética y Práctica</span>
+            <h3>Análisis</h3>
+            <p>
+              La trayectoria del Arca desnuda el corazón humano. Cuando Israel la trató como un talismán en batalla, perdió; cuando Saúl la olvidó por perseguir a David, perdió el rumbo; pero cuando David la buscó con reverencia y celebró su regreso con danza y fiesta, toda la nación volvió a vibrar con la presencia de Dios.
+            </p>
+          </div>
+
+          <div class="feature-box gold">
+            <span class="chapter-kicker">Cierre del Estudio</span>
+            <h3>Conclusión Final</h3>
+            <p>
+              El verdadero tesoro nunca fue el oro del cofre, sino <strong>la presencia santa del Señor</strong>. Hoy nos deja una pregunta directa: <em>¿Estamos como Saúl, gastando nuestra energía en celos, batallas ajenas y distracciones, o como David, haciendo fiesta y abriendo espacio para que la presencia de Dios ocupe el centro de nuestra vida?</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVO 5: CUADERNO DE REFLEXIÓN -->
+        <div class="journal-box">
+          <span class="chapter-kicker">Tu Bitácora Personal • Se guarda automáticamente en tu navegador</span>
+          <h4 style="font-size: 1.15rem;">Escribe tu reflexión personal frente a esta pregunta:</h4>
+          <textarea
+            id="reflectionInput"
+            class="journal-textarea"
+            placeholder="¿Qué 'lanzas' o distracciones necesito soltar hoy para volver a poner la presencia de Dios en el centro de mi hogar, liderazgo o proyecto?"
+          ></textarea>
+          <div class="journal-footer">
+            <span id="saveStatus">Listo para escribir (también se incluirá si imprimes o guardas en PDF).</span>
+            <button type="button" class="ctrl-btn" id="clearReflection">Limpiar nota</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVO 4: MINI-QUIZ DE AUTOEVALUACIÓN BÍBLICA
+         ====================================================================== -->
+    <section id="quiz-section">
+      <div class="quiz-card">
+        <span class="chapter-kicker">Comprueba lo Aprendido • 5 Preguntas Rápidas</span>
+        <h2 class="chapter-title" style="margin-bottom: 0.4rem;">Autoevaluación Bíblica: Tras las Huellas del Arca</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.4rem;">
+          Pon a prueba lo que has leído en este recorrido histórico y espiritual.
+        </p>
+
+        <!-- Pregunta 1 -->
+        <div class="quiz-q" data-answer="1">
+          <p>1. ¿A quién llenó Dios de su Espíritu, sabiduría, inteligencia y arte para construir el Arca del Pacto?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-idx="0">Aarón y sus hijos en el desierto</button>
+            <button type="button" class="quiz-opt" data-idx="1">Bezalel (con el apoyo de Aholiab)</button>
+            <button type="button" class="quiz-opt" data-idx="2">El rey Salomón en Jerusalén</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="quiz-q" data-answer="2">
+          <p>2. ¿Qué ocurrió cuando Israel llevó el Arca a la batalla contra los filisteos tratándola como un talismán mágico?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-idx="0">Ganaron la batalla automáticamente sin arrepentirse</button>
+            <button type="button" class="quiz-opt" data-idx="1">El Arca desapareció en el río Jordán</button>
+            <button type="button" class="quiz-opt" data-idx="2">Israel fue derrotado y los filisteos capturaron el Arca</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Pregunta 3 -->
+        <div class="quiz-q" data-answer="0">
+          <p>3. ¿Dónde permaneció relegada el Arca durante casi todo el reinado de Saúl?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-idx="0">En Quiriat-jearim, en la casa de Abinadab</button>
+            <button type="button" class="quiz-opt" data-idx="1">En el palacio real de Gabaa junto al trono de Saúl</button>
+            <button type="button" class="quiz-opt" data-idx="2">En el Templo de Salomón</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Pregunta 4 -->
+        <div class="quiz-q" data-answer="1">
+          <p>4. ¿Qué hizo David cuando finalmente trasladó el Arca a Jerusalén siguiendo el orden bíblico?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-idx="0">La llevó en silencio y en secreto de noche</button>
+            <button type="button" class="quiz-opt" data-idx="1">Danzó con todas sus fuerzas vestido con un efod de lino en medio de una gran fiesta</button>
+            <button type="button" class="quiz-opt" data-idx="2">La envió de regreso a Silo por temor a Mical</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Pregunta 5 -->
+        <div class="quiz-q" data-answer="2">
+          <p>5. ¿Qué versículo del Nuevo Testamento menciona que se abrió el templo de Dios en el cielo y se veía el arca de su pacto?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-idx="0">Mateo 24:14</button>
+            <button type="button" class="quiz-opt" data-idx="1">Hechos 2:1</button>
+            <button type="button" class="quiz-opt" data-idx="2">Apocalipsis 11:19</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem;">
+          <div id="quizScore" style="font-weight: 800; color: var(--accent-primary);">Puntuación: 0 / 5</div>
+          <button type="button" class="ctrl-btn" id="resetQuiz">Reiniciar Autoevaluación</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PIE DE PÁGINA
+         ====================================================================== -->
+    <footer class="footer-card">
+      <div>
+        <h3 style="font-size: 1.35rem; margin-bottom: 0.25rem;"> cayaspo_digitales • @CAYASPO_DIGITALES</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          Edición digital interactiva • Tras las Huellas del Arca del Pacto
+        </p>
+      </div>
+      <a
+        href="https://wa.me/584122985324?text=Hola%20cayaspo_digitales%2C%20acabo%20de%20leer%20el%20ebook%20Tras%20las%20Huellas%20del%20Arca%20del%20Pacto"
+        target="_blank"
+        rel="noopener"
+        class="btn-primary"
+      >
+         Contactar por WhatsApp Business
+      </a>
+    </footer>
+
+  </main>
+
+  <script>
+    /**
+     * Genera una ilustración vectorial celestial (Blanco, Azul Cielo y Dorado)
+     * de respaldo si el archivo local .jpg todavía no se ha subido a la raíz.
+     */
+    function buildFallbackSVG(title, filename) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#E6F3FC"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#g)"/>
+          <rect x="26" y="26" width="748" height="448" rx="22" fill="none" stroke="#C9972B" stroke-width="3" stroke-dasharray="10 6"/>
+          <circle cx="400" cy="175" r="52" fill="#2B8CE6" opacity="0.14"/>
+          <text x="400" y="185" font-family="Georgia, serif" font-size="34" fill="#C9972B" text-anchor="middle">★★★★★</text>
+          <text x="400" y="258" font-family="Georgia, serif" font-weight="bold" font-size="26" fill="#0F172A" text-anchor="middle">${title}</text>
+          <text x="400" y="298" font-family="sans-serif" font-size="15" fill="#475569" text-anchor="middle">Sube tu imagen en la raíz como: ${filename}</text>
+          <text x="400" y="335" font-family="sans-serif" font-weight="bold" font-size="13" fill="#2B8CE6" text-anchor="middle">CAYASPO_DIGITALES</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Barra de progreso de lectura
+      const progressFill = document.getElementById('readingProgress');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+        progressFill.style.width = pct + '%';
+      });
+
+      // 2. Navegación rápida por selector desplegable
+      const quickNav = document.getElementById('quickNav');
+      quickNav.addEventListener('change', (e) => {
+        const target = document.querySelector(e.target.value);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // 3. Escalado dinámico de tamaño de fuente (A- / A+)
+      let scale = 1;
+      document.getElementById('fontDecrease').addEventListener('click', () => {
+        if (scale > 0.85) {
+          scale = Math.round((scale - 0.05) * 100) / 100;
+          document.documentElement.style.setProperty('--font-scale', scale);
+        }
+      });
+      document.getElementById('fontIncrease').addEventListener('click', () => {
+        if (scale < 1.25) {
+          scale = Math.round((scale + 0.05) * 100) / 100;
+          document.documentElement.style.setProperty('--font-scale', scale);
+        }
+      });
+
+      // 4. Alternar Modo Claro / Modo Oscuro
+      const themeBtn = document.getElementById('themeBtn');
+      themeBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const dark = document.body.classList.contains('dark-mode');
+        themeBtn.textContent = dark ? '☀ Claro' : '◐ Oscuro';
+      });
+
+      // 5. Explorador Interactivo de las 8 Estaciones del Arca
+      const routeData = [
+        {
+          verse: 'Éxodo 40:20-21 • Números 10:33-36',
+          title: '1. El Sinaí y el Tabernáculo en el desierto',
+          desc: 'Diseñada y colocada en el Lugar Santísimo del tabernáculo portátil. Guiaba las marchas del pueblo durante tres días de camino y marcaba el centro espiritual del campamento.',
+          status: '100% Centro del Campamento',
+          pct: 100,
+          climate: 'Obediencia y dirección divina'
+        },
+        {
+          verse: 'Josué 3:14-17 • Josué 6:6-20',
+          title: '2. El cruce del Jordán y Jericó',
+          desc: 'Al pisar los sacerdotes el Jordán cargando el Arca, las aguas se detuvieron; luego rodeó Jericó siete días antes de que cayeran los muros. Mostraba que la victoria pertenecía a Dios.',
+          status: '95% Victoria por Obediencia',
+          pct: 95,
+          climate: 'Fe activa en la promesa de Dios'
+        },
+        {
+          verse: 'Josué 18:1 • 1 Samuel 2:12-17 • 1 Samuel 4:3-4',
+          title: '3. Silo (etapa de los jueces)',
+          desc: 'Permaneció largo tiempo en el tabernáculo de Silo, pero la corrupción de los hijos de Elí llevó al pueblo a tratar el Arca como un talismán mágico para ganar batallas sin arrepentimiento.',
+          status: '35% Mentalidad de Talismán',
+          pct: 35,
+          climate: 'Descuido sacerdotal y superstición'
+        },
+        {
+          verse: '1 Samuel 4:10-11 • 1 Samuel 5:1-12 • 1 Samuel 6:1-12',
+          title: '4. En manos de los filisteos (Asdod, Gat y Ecrón)',
+          desc: 'Capturada en batalla, el Arca demostró su santidad sin ejército: el ídolo Dagón cayó postrado dos veces y quedó destrozado, y plagas azotaron las ciudades filisteas hasta que la devolvieron.',
+          status: '90% Santidad Inquebrantable',
+          pct: 90,
+          climate: 'Dios defiende su propia gloria'
+        },
+        {
+          verse: '1 Samuel 6:19-21 • 1 Samuel 7:1-2',
+          title: '5. Bet-semes y Quiriat-jearim (casa de Abinadab)',
+          desc: 'Tras un juicio en Bet-semes por mirar dentro con ligereza, el Arca fue llevada a Quiriat-jearim, a la casa de Abinadab en el collado, donde quedó apartada durante décadas.',
+          status: '40% Apartada en Silencio',
+          pct: 40,
+          climate: 'Espera prolongada lejos del centro'
+        },
+        {
+          verse: '1 Samuel 14:18-19 • 1 Crónicas 13:3',
+          title: '6. El reinado de Saúl',
+          desc: 'Mientras Saúl reinaba, el Arca siguió relegada y sin ser consultada como prioridad nacional. El rey estaba consumido por el ego, la desobediencia y su obsesión por matar a David.',
+          status: '15% Olvidada por el Trono',
+          pct: 15,
+          climate: 'Envidia, prisa y ceguera espiritual'
+        },
+        {
+          verse: '2 Samuel 6:1-17 • 1 Crónicas 13:9-14',
+          title: '7. La casa de Obed-edom y finalmente Jerusalén',
+          desc: 'Tras aprender la reverencia en el incidente de Uza y ver la bendición sobre Obed-edom por tres meses, David trasladó el Arca a Jerusalén con sacrificios, danzas y una fiesta nacional.',
+          status: '100% Fiesta y Gloria Restaurada',
+          pct: 100,
+          climate: 'Reverencia, júbilo y adoración'
+        },
+        {
+          verse: '1 Reyes 8:1-11 • 2 Crónicas 5:2-14 • 2 Reyes 25:8-17',
+          title: '8. El Templo de Salomón (y el ocaso / exilio)',
+          desc: 'Salomón la ubicó en el Lugar Santísimo y la nube de gloria llenó el templo. Siglos después, tras divisiones, saqueos y la caída ante Babilonia, desaparece de los registros terrenales.',
+          status: '85% Gloria Plena y Misterio Final',
+          pct: 85,
+          climate: 'Cumplimiento hacia el Nuevo Pacto'
+        }
+      ];
+
+      const routeTabs = document.querySelectorAll('.route-btn');
+      routeTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-step'), 10);
+          const item = routeData[idx];
+          if (!item) return;
+
+          routeTabs.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          document.getElementById('routeVerse').textContent = item.verse;
+          document.getElementById('routeTitle').textContent = item.title;
+          document.getElementById('routeDesc').textContent = item.desc;
+          document.getElementById('routeStatusLabel').textContent = item.status;
+          document.getElementById('routeMeterFill').style.width = item.pct + '%';
+          document.getElementById('routeClimate').textContent = item.climate;
+        });
+      });
+
+      // 6. Comparador Interactivo Saúl vs. David
+      const compData = [
+        {
+          saulTitle: 'Indiferencia y Abandono',
+          saulText: 'Dejó el Arca relegada en Quiriat-jearim durante décadas. Como reconoció Israel después: "en los días de Saúl no habíamos consultado a ella" (1 Crónicas 13:3).',
+          davidTitle: 'Prioridad Absoluta',
+          davidText: 'Apenas consolidó el reino, su primer deseo fue traer el Arca a Jerusalén para que la presencia santa de Dios volviera al centro de la nación (2 Samuel 6:2).'
+        },
+        {
+          saulTitle: 'Obsesión con el Rival (David)',
+          saulText: 'Gobernó desde los celos, el miedo y la paranoia: lanzó lanzas contra David y gastó ejércitos persiguiéndolo por cuevas para proteger su trono humano (1 Samuel 18:10-11).',
+          davidTitle: 'Pasión por la Presencia de Dios',
+          davidText: 'Entendió que el verdadero trono lo sostiene Dios. Su mayor anhelo era habitar en la casa del Señor y contemplar su hermosura (Salmo 27:4).'
+        },
+        {
+          saulTitle: 'Apariencia y Protocolo Religioso',
+          saulText: 'Le preocupaba más quedar bien delante de los ancianos del pueblo ("hónrame ahora delante de los ancianos", 1 Samuel 15:30) que obedecer la voz de Dios.',
+          davidTitle: 'Danza y Júbilo Sin Vergüenza',
+          davidText: 'Se quitó sus vestiduras reales, se ciñó un efod de lino y danzó con todas sus fuerzas delante del Señor en medio de una fiesta nacional, ignorando la crítica de Mical (2 Samuel 6:14-16).'
+        },
+        {
+          saulTitle: 'Aislamiento y Reinado Estéril',
+          saulText: 'Cuando llegó la crisis final, los cielos estaban cerrados para él porque había apagado la comunión con Dios por su desobediencia.',
+          davidTitle: 'Pacto Eterno y Avivamiento',
+          davidText: 'Jerusalén se transformó en el centro de alabanza de Israel y Dios estableció un pacto firme con la casa de David (2 Samuel 7:16).'
+        }
+      ];
+
+      const compTabs = document.querySelectorAll('.comp-tab');
+      compTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = parseInt(tab.getAttribute('data-comp'), 10);
+          const item = compData[idx];
+          if (!item) return;
+
+          compTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          document.getElementById('compSaulTitle').textContent = item.saulTitle;
+          document.getElementById('compSaulText').textContent = item.saulText;
+          document.getElementById('compDavidTitle').textContent = item.davidTitle;
+          document.getElementById('compDavidText').textContent = item.davidText;
+        });
+      });
+
+      // 7. Acordeones de las 5 Teorías + Voto guardado en localStorage
+      const theoryCards = document.querySelectorAll('.theory-card');
+      theoryCards.forEach((card) => {
+        const header = card.querySelector('.theory-header');
+        header.addEventListener('click', () => {
+          card.classList.toggle('open');
+        });
+      });
+
+      const voteButtons = document.querySelectorAll('.vote-btn');
+      function applySavedVote(savedId) {
+        theoryCards.forEach((c) => {
+          c.classList.toggle('selected-theory', c.getAttribute('data-theory') === savedId);
+        });
+        voteButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-vote') === savedId;
+          btn.classList.toggle('voted', isMatch);
+          btn.textContent = isMatch ? '★ Tu teoría seleccionada' : '★ Marcar como mi teoría principal';
+        });
+      }
+
+      try {
+        const savedVote = localStorage.getItem('cayaspo_arca_theory');
+        if (savedVote) applySavedVote(savedVote);
+      } catch (e) {}
+
+      voteButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-vote');
+          applySavedVote(id);
+          try {
+            localStorage.setItem('cayaspo_arca_theory', id);
+          } catch (e) {}
+        });
+      });
+
+      // 8. Mini-Quiz Interactivo de 5 preguntas
+      const questions = document.querySelectorAll('.quiz-q');
+      const scoreEl = document.getElementById('quizScore');
+
+      function updateQuizScore() {
+        let correctCount = 0;
+        questions.forEach((q) => {
+          if (q.querySelector('.quiz-opt.correct')) correctCount++;
+        });
+        scoreEl.textContent = `Puntuación: ${correctCount} / ${questions.length}`;
+      }
+
+      questions.forEach((q) => {
+        const correctIdx = q.getAttribute('data-answer');
+        const opts = q.querySelectorAll('.quiz-opt');
+        const feedback = q.querySelector('.quiz-feedback');
+
+        opts.forEach((opt) => {
+          opt.addEventListener('click', () => {
+            if (q.dataset.answered === 'true') return;
+            q.dataset.answered = 'true';
+
+            const chosen = opt.getAttribute('data-idx');
+            opts.forEach((o) => {
+              o.disabled = true;
+              if (o.getAttribute('data-idx') === correctIdx) {
+                o.classList.add('correct');
+              }
+            });
+
+            if (chosen === correctIdx) {
+              feedback.textContent = '✓ ¡Correcto! Muy bien.';
+              feedback.style.color = 'var(--success-text)';
+            } else {
+              opt.classList.add('wrong');
+              feedback.textContent = '✗ Respuesta incorrecta. Revisa la opción marcada en verde.';
+              feedback.style.color = 'var(--danger-text)';
+            }
+            updateQuizScore();
+          });
+        });
+      });
+
+      document.getElementById('resetQuiz').addEventListener('click', () => {
+        questions.forEach((q) => {
+          delete q.dataset.answered;
+          q.querySelector('.quiz-feedback').textContent = '';
+          q.querySelectorAll('.quiz-opt').forEach((o) => {
+            o.disabled = false;
+            o.classList.remove('correct', 'wrong');
+          });
+        });
+        updateQuizScore();
+      });
+
+      // 9. Cuaderno de Reflexión Personal con autoguardado
+      const reflectionInput = document.getElementById('reflectionInput');
+      const saveStatus = document.getElementById('saveStatus');
+
+      try {
+        const savedNote = localStorage.getItem('cayaspo_arca_reflection');
+        if (savedNote) {
+          reflectionInput.value = savedNote;
+          saveStatus.textContent = 'Reflexión guardada en este dispositivo.';
+        }
+      } catch (e) {}
+
+      reflectionInput.addEventListener('input', () => {
+        try {
+          localStorage.setItem('cayaspo_arca_reflection', reflectionInput.value);
+          saveStatus.textContent = 'Guardado automáticamente ✓';
+        } catch (e) {}
+      });
+
+      document.getElementById('clearReflection').addEventListener('click', () => {
+        reflectionInput.value = '';
+        try {
+          localStorage.removeItem('cayaspo_arca_reflection');
+        } catch (e) {}
+        saveStatus.textContent = 'Nota borrada.';
+      });
+    });
+  </script>
+</body>
+</html>
